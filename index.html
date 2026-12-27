@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090817">
+<title>Merry Christmas | Pocket Vibe</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  font-family: Arial, sans-serif;
+  color: white;
+  background:
+    radial-gradient(ellipse at 50% 20%, #30205d 0%, transparent 55%),
+    linear-gradient(160deg, #090817, #111b35, #080a17);
+}
+
+.snow {
+  position: fixed;
+  top: -20px;
+  color: white;
+  pointer-events: none;
+  z-index: 5;
+  animation: snowfall linear infinite;
+}
+
+@keyframes snowfall {
+  to {
+    transform: translateY(110vh) rotate(360deg);
+  }
+}
+
+.container {
+  width: 100%;
+  min-height: 100vh;
+  padding: 35px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.card {
+  width: 100%;
+  max-width: 600px;
+  padding: 35px 22px;
+  border: 1px solid #ffffff25;
+  border-radius: 30px;
+  background: #ffffff0b;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 0 60px #8755ff20;
+}
+
+.label {
+  color: #bda4ff;
+  letter-spacing: 5px;
+  font-size: 12px;
+  margin-bottom: 20px;
+}
+
+h1 {
+  font-size: clamp(38px, 10vw, 68px);
+  line-height: 1.05;
+  color: #ffe9aa;
+  text-shadow: 0 0 20px #ffc45b80;
+  margin-bottom: 15px;
+}
+
+.subtitle {
+  color: #c8b6ff;
+  letter-spacing: 4px;
+  font-size: 13px;
+}
+
+.tree {
+  font-size: 115px;
+  margin: 25px 0;
+  animation: treeGlow 2s infinite alternate;
+  filter: drop-shadow(0 0 20px #39ff9c);
+}
+
+@keyframes treeGlow {
+  to {
+    filter: drop-shadow(0 0 35px #ffe58a);
+    transform: scale(1.04);
+  }
+}
+
+h2 {
+  color: #ffe8ad;
+  font-size: 25px;
+  margin-bottom: 17px;
+}
+
+.message {
+  color: #e0ddf5;
+  font-size: 16px;
+  line-height: 1.9;
+  max-width: 450px;
+  margin: auto;
+}
+
+.countdown-title {
+  color: #bda4ff;
+  margin-top: 30px;
+  font-size: 13px;
+  letter-spacing: 2px;
+}
+
+.countdown {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin: 18px 0 25px;
+}
+
+.time {
+  min-width: 65px;
+  padding: 12px 8px;
+  background: #ffffff10;
+  border: 1px solid #a68aff45;
+  border-radius: 14px;
+}
+
+.time strong {
+  display: block;
+  font-size: 25px;
+  color: #ffe6a0;
+}
+
+.time small {
+  color: #c8b6ff;
+  font-size: 10px;
+}
+
+button {
+  border: none;
+  padding: 15px 25px;
+  border-radius: 30px;
+  color: white;
+  font-size: 15px;
+  cursor: pointer;
+  margin: 8px 4px;
+  background: linear-gradient(110deg, #9d54ff, #397aff);
+  box-shadow: 0 0 25px #8955ff55;
+  transition: .3s;
+}
+
+button:active {
+  transform: scale(.95);
+}
+
+.gift {
+  font-size: 75px;
+  margin: 15px;
+  cursor: pointer;
+  display: inline-block;
+  animation: giftMove 2s infinite;
+}
+
+@keyframes giftMove {
+  0%, 100% { transform: rotate(-5deg); }
+  50% { transform: rotate(5deg) scale(1.12); }
+}
+
+.surprise {
+  display: none;
+  padding: 20px;
+  border-radius: 20px;
+  background: #9c64ff20;
+  color: #ffe8aa;
+  line-height: 1.8;
+  animation: appear .7s ease;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+footer {
+  color: #9189b4;
+  font-size: 12px;
+  margin-top: 30px;
+  letter-spacing: 2px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <div class="card">
+
+    <div class="label">✨ POCKET VIBE PRESENTS ✨</div>
+
+    <h1>MERRY<br>CHRISTMAS</h1>
+
+    <div class="subtitle">MAGIC IS IN THE AIR</div>
+
+    <div class="tree">🎄</div>
+
+    <h2>С наступающим Новым годом! ❤️</h2>
+
+    <div class="message">
+      Пусть в твоей жизни будет больше
+      счастливых моментов, искренних улыбок
+      и невероятных приключений.
+
+      Пусть все мечты становятся реальностью,
+      рядом будут любимые люди,
+      а каждый новый день приносит
+      что-то прекрасное! ✨
+
+      <br><br>
+      Желаю тебе здоровья, любви,
+      удачи и настоящего новогоднего чуда! ❤️
+    </div>
+
+    <div class="countdown-title">
+      ДО НОВОГО 2027 ГОДА ОСТАЛОСЬ
+    </div>
+
+    <div class="countdown">
+      <div class="time">
+        <strong id="days">00</strong>
+        <small>ДНЕЙ</small>
+      </div>
+      <div class="time">
+        <strong id="hours">00</strong>
+        <small>ЧАСОВ</small>
+      </div>
+      <div class="time">
+        <strong id="minutes">00</strong>
+        <small>МИНУТ</small>
+      </div>
+      <div class="time">
+        <strong id="seconds">00</strong>
+        <small>СЕКУНД</small>
+      </div>
+    </div>
+
+    <button onclick="toggleMusic()" id="musicButton">
+      🎵 Включить музыку
+    </button>
+
+    <div>
+      <div class="gift" onclick="openGift()">🎁</div>
+    </div>
+
+    <div class="surprise" id="surprise">
+      🎉 СЮРПРИЗ! 🎉
+      <br><br>
+      Ты замечательный человек!
+      Пусть следующий год станет
+      одним из лучших в твоей жизни!
+      <br><br>
+      С любовью, POCKET VIBE ❤️
+    </div>
+
+    <footer>
+      MADE WITH LOVE 💜
+      <br><br>
+      © POCKET VIBE 2026
+    </footer>
+
+  </div>
+</div>
+
+<audio id="song" loop preload="none">
+  <source src="merry_christmas__please_dont_call_-_bleachers__sped_up_.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+// СНЕГ
+for (let i = 0; i < 65; i++) {
+  let snow = document.createElement("div");
+  snow.className = "snow";
+  snow.textContent = "❄️";
+
+  snow.style.left = Math.random() * 100 + "vw";
+  snow.style.fontSize = (10 + Math.random() * 18) + "px";
+  snow.style.opacity = Math.random();
+  snow.style.animationDuration = (5 + Math.random() * 9) + "s";
+  snow.style.animationDelay = Math.random() * 10 + "s";
+
+  document.body.appendChild(snow);
+}
+
+// ОБРАТНЫЙ ОТСЧЁТ
+function updateCountdown() {
+  const target = new Date("2027-01-01T00:00:00").getTime();
+  const now = Date.now();
+  const diff = target - now;
+
+  if (diff <= 0) {
+    document.querySelector(".countdown-title").textContent =
+      "🎉 С НОВЫМ 2027 ГОДОМ! 🎉";
+
+    ["days", "hours", "minutes", "seconds"].forEach(id => {
+      document.getElementById(id).textContent = "00";
+    });
+    return;
+  }
+
+  document.getElementById("days").textContent =
+    Math.floor(diff / 86400000);
+
+  document.getElementById("hours").textContent =
+    Math.floor(diff / 3600000) % 24;
+
+  document.getElementById("minutes").textContent =
+    Math.floor(diff / 60000) % 60;
+
+  document.getElementById("seconds").textContent =
+    Math.floor(diff / 1000) % 60;
+}
+
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+// МУЗЫКА
+async function toggleMusic() {
+  const song = document.getElementById("song");
+  const button = document.getElementById("musicButton");
+
+  try {
+    if (song.paused) {
+      await song.play();
+      button.textContent = "⏸️ Выключить музыку";
+    } else {
+      song.pause();
+      button.textContent = "🎵 Включить музыку";
+    }
+  } catch (error) {
+    alert("Не удалось включить музыку. Проверь файл music.mp3.");
+  }
+}
+
+// ПОДАРОК
+function openGift() {
+  document.getElementById("surprise").style.display = "block";
+  document.querySelector(".gift").textContent = "🎉";
+}
+
+</script>
+
+</body>
+</html>
