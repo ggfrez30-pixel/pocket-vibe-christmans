@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027 — Новогодний релиз</title>
+  <style>
+    :root {
+      --bg: #05070d;
+      --surface: rgba(13, 18, 30, 0.72);
+      --surface-2: rgba(255, 255, 255, 0.04);
+      --line: rgba(255, 255, 255, 0.11);
+      --line-glow: rgba(125, 211, 252, 0.28);
+      --text: #f5f7ff;
+      --muted: #8f9bb8;
+      --gold: #ffd166;
+      --ice: #7dd3fc;
+      --rose: #fb7185;
+      --pine-1: #34d399;
+      --pine-2: #0f766e;
+      --pine-3: #064e3b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Атмосферный фон */
+    .bg-aurora {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 80% 55% at 50% -10%, rgba(56, 189, 248, 0.22), transparent 65%),
+        radial-gradient(ellipse 60% 45% at 15% 25%, rgba(52, 211, 153, 0.14), transparent 60%),
+        radial-gradient(ellipse 65% 50% at 88% 75%, rgba(251, 113, 133, 0.12), transparent 62%),
+        linear-gradient(180deg, #070b14 0%, #05070d 55%, #030408 100%);
+    }
+
+    .bg-grid {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.22;
+      background-image:
+        linear-gradient(to right, rgba(255,255,255,0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,0.05) 1px, transparent 1px);
+      background-size: 42px 42px;
+      mask-image: radial-gradient(circle at 50% 25%, black 15%, transparent 78%);
+    }
+
+    #snow {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .page {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 28px 16px 56px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Верхняя строка */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 4px;
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      color: var(--text);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--pine-1);
+      box-shadow: 0 0 12px var(--pine-1);
+    }
+
+    /* Стеклянные карточки */
+    .panel {
+      position: relative;
+      border-radius: 26px;
+      padding: 24px 22px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      backdrop-filter: blur(18px);
+      box-shadow:
+        0 24px 70px rgba(0, 0, 0, 0.55),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+
+    .panel::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.28), transparent);
+      pointer-events: none;
+    }
+
+    /* Герой + Ёлка */
+    .hero {
+      text-align: center;
+      padding-top: 26px;
+      padding-bottom: 20px;
+    }
+
+    .eyebrow {
+      font-size: 12px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: clamp(32px, 7vw, 46px);
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      font-weight: 800;
+      background: linear-gradient(180deg, #ffffff 0%, #dbeafe 55%, #fde68a 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .lead {
+      margin: 12px auto 0;
+      max-width: 420px;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.55;
+    }
+
+    .tree-stage {
+      position: relative;
+      width: 260px;
+      height: 300px;
+      margin: 18px auto 4px;
+      display: grid;
+      place-items: center;
+    }
+
+    .tree-halo {
+      position: absolute;
+      width: 210px;
+      height: 210px;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle, rgba(52, 211, 153, 0.24) 0%, rgba(125, 211, 252, 0.12) 48%, transparent 72%);
+      filter: blur(8px);
+      animation: halo 3.8s ease-in-out infinite;
+    }
+
+    @keyframes halo {
+      0%, 100% { transform: scale(0.94); opacity: 0.75; }
+      50% { transform: scale(1.09); opacity: 1; }
+    }
+
+    .light {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: twinkle 1.9s ease-in-out infinite;
+    }
+    .light.l2 { animation-delay: 0.35s; }
+    .light.l3 { animation-delay: 0.75s; }
+    .light.l4 { animation-delay: 1.15s; }
+    .light.l5 { animation-delay: 1.5s; }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.35; transform: scale(0.85); }
+      50% { opacity: 1; transform: scale(1.28); }
+    }
+
+    .star-glow {
+      filter: drop-shadow(0 0 14px rgba(255, 209, 102, 0.85));
+      animation: starPulse 2.6s ease-in-out infinite;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    @keyframes starPulse {
+      0%, 100% { transform: scale(1) rotate(0deg); }
+      50% { transform: scale(1.08) rotate(5deg); }
+    }
+
+    /* Таймер */
+    .section-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .cell {
+      padding: 16px 8px;
+      border-radius: 18px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+      border: 1px solid var(--line);
+      text-align: center;
+    }
+
+    .cell strong {
+      display: block;
+      font-size: clamp(24px, 5vw, 32px);
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--gold);
+      text-shadow: 0 0 22px rgba(255, 209, 102, 0.28);
+    }
+
+    .cell span {
+      display: block;
+      margin-top: 4px;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* Плеер */
+    .player-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .track-name {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .track-meta {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 3px;
+      height: 18px;
+    }
+
+    .bars i {
+      display: block;
+      width: 3px;
+      height: 5px;
+      border-radius: 999px;
+      background: var(--gold);
+      opacity: 0.45;
+    }
+
+    .is-playing .bars i {
+      opacity: 1;
+      animation: eq 0.7s ease-in-out infinite alternate;
+    }
+    .is-playing .bars i:nth-child(2) { animation-delay: 0.15s; }
+    .is-playing .bars i:nth-child(3) { animation-delay: 0.3s; }
+    .is-playing .bars i:nth-child(4) { animation-delay: 0.45s; }
+
+    @keyframes eq {
+      0% { height: 4px; }
+      100% { height: 18px; }
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    button, .file-btn {
+      appearance: none;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      padding: 12px 16px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      background: var(--surface-2);
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    button:hover, .file-btn:hover {
+      border-color: var(--line-glow);
+    }
+
+    button:active, .file-btn:active {
+      transform: scale(0.97);
+    }
+
+    .primary-btn {
+      flex: 1 1 180px;
+      border: none;
+      color: #070b14;
+      background: linear-gradient(135deg, #fde68a 0%, #fbbf24 55%, #f59e0b 100%);
+      box-shadow: 0 10px 28px rgba(245, 158, 11, 0.25);
+    }
+
+    .timeline {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 14px;
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+      color: var(--muted);
+    }
+
+    input[type="range"] {
+      flex: 1;
+      height: 5px;
+      border-radius: 999px;
+      accent-color: var(--gold);
+      cursor: pointer;
+    }
+
+    .status {
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--rose);
+      min-height: 16px;
+    }
+
+    /* Пожелания */
+    .wish-box {
+      padding: 20px;
+      border-radius: 20px;
+      background:
+        linear-gradient(160deg, rgba(125, 211, 252, 0.06), rgba(255, 255, 255, 0.02));
+      border: 1px solid var(--line);
+      min-height: 112px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .wish-quote {
+      font-size: 16px;
+      line-height: 1.65;
+      color: var(--text);
+    }
+
+    .wish-sign {
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ice);
+    }
+
+    .wish-nav {
+      display: flex;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .wish-nav button {
+      flex: 1;
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      padding-top: 4px;
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-aurora"></div>
+  <div class="bg-grid"></div>
+  <canvas id="snow"></canvas>
+
+  <main class="page">
+    <div class="topbar">
+      <span class="chip"><span class="dot"></span>WINTER EDITION</span>
+      <span>2026 → 2027</span>
+    </div>
+
+    <section class="panel hero">
+      <div class="eyebrow">Новогодняя открытка</div>
+      <h1>С Новым 2027 годом</h1>
+      <p class="lead">Светлой головы, крепкого тыла, точных решений и людей, рядом с которыми не нужно притворяться.</p>
+
+      <div class="tree-stage" aria-hidden="true">
+        <div class="tree-halo"></div>
+        <svg viewBox="0 0 240 280" width="240" height="280">
+          <defs>
+            <linearGradient id="gTree" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#34d399" />
+              <stop offset="52%" stop-color="#0f766e" />
+              <stop offset="100%" stop-color="#064e3b" />
+            </linearGradient>
+            <linearGradient id="gTrunk" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#3b2314" />
+              <stop offset="50%" stop-color="#7c4a27" />
+              <stop offset="100%" stop-color="#2b180d" />
+            </linearGradient>
+            <linearGradient id="gStar" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#fef08a" />
+              <stop offset="100%" stop-color="#f59e0b" />
+            </linearGradient>
+          </defs>
+
+          <!-- Тень под ёлкой -->
+          <ellipse cx="120" cy="258" rx="68" ry="11" fill="rgba(0,0,0,0.48)" />
+          <!-- Ствол -->
+          <rect x="103" y="218" width="34" height="38" rx="7" fill="url(#gTrunk)" />
+
+          <!-- Ярусы -->
+          <polygon points="120,118 34,224 206,224" fill="url(#gTree)" />
+          <polygon points="120,74 50,164 190,164" fill="url(#gTree)" />
+          <polygon points="120,34 68,112 172,112" fill="url(#gTree)" />
+
+          <!-- Лёгкая подсветка краёв -->
+          <polyline points="120,34 172,112" fill="none" stroke="rgba(167,243,208,0.45)" stroke-width="2" />
+          <polyline points="120,74 190,164" fill="none" stroke="rgba(167,243,208,0.35)" stroke-width="2" />
+          <polyline points="120,118 206,224" fill="none" stroke="rgba(167,243,208,0.28)" stroke-width="2" />
+
+          <!-- Гирлянда -->
+          <path d="M78,98 Q120,122 162,98" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1.8" />
+          <path d="M60,152 Q120,184 180,152" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1.8" />
+          <path d="M46,210 Q120,242 194,210" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1.8" />
+
+          <!-- Огни -->
+          <circle class="light l1" cx="86" cy="105" r="5" fill="#fde047" />
+          <circle class="light l2" cx="120" cy="115" r="5.5" fill="#fb7185" />
+          <circle class="light l3" cx="154" cy="105" r="5" fill="#7dd3fc" />
+
+          <circle class="light l4" cx="72" cy="159" r="5.5" fill="#7dd3fc" />
+          <circle class="light l5" cx="102" cy="171" r="6" fill="#fde047" />
+          <circle class="light l1" cx="134" cy="172" r="6" fill="#fb7185" />
+          <circle class="light l2" cx="166" cy="160" r="5.5" fill="#fde047" />
+
+          <circle class="light l3" cx="62" cy="215" r="6" fill="#fb7185" />
+          <circle class="light l4" cx="94" cy="227" r="6.5" fill="#7dd3fc" />
+          <circle class="light l5" cx="126" cy="230" r="6.5" fill="#fde047" />
+          <circle class="light l1" cx="158" cy="225" r="6.5" fill="#fb7185" />
+          <circle class="light l2" cx="184" cy="214" r="6" fill="#7dd3fc" />
+
+          <!-- Звезда -->
+          <polygon
+            class="star-glow"
+            points="120,6 127,22 144,24 131,35 135,52 120,43 105,52 109,35 96,24 113,22"
+            fill="url(#gStar)"
+          />
+        </svg>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="section-label">
+        <span>Обратный отсчёт</span>
+        <span>01.01.2027</span>
+      </div>
+      <div class="countdown">
+        <div class="cell"><strong id="days">0</strong><span>дней</span></div>
+        <div class="cell"><strong id="hours">00</strong><span>часов</span></div>
+        <div class="cell"><strong id="minutes">00</strong><span>минут</span></div>
+        <div class="cell"><strong id="seconds">00</strong><span>секунд</span></div>
+      </div>
+    </section>
+
+    <section class="panel" id="playerPanel">
+      <div class="player-head">
+        <div>
+          <div class="track-name" id="trackName">Твоя песня</div>
+          <div class="track-meta" id="trackMeta">Источник: ./music.mp3</div>
+        </div>
+        <div class="bars" aria-hidden="true">
+          <i></i><i></i><i></i><i></i>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="primary-btn" id="playBtn" type="button">Включить трек</button>
+        <button id="loopBtn" type="button">Повтор: вкл</button>
+        <label class="file-btn">
+          Файл MP3
+          <input type="file" id="fileInput" accept="audio/*" hidden />
+        </label>
+      </div>
+
+      <div class="timeline">
+        <span id="current">0:00</span>
+        <input type="range" id="seek" min="0" max="100" value="0" step="0.1" />
+        <span id="duration">0:00</span>
+      </div>
+      <div class="status" id="status"></div>
+      <audio id="audio" preload="metadata" loop></audio>
+    </section>
+
+    <section class="panel">
+      <div class="section-label">
+        <span>Пожелания</span>
+        <span id="counter">1 / 4</span>
+      </div>
+      <div class="wish-box">
+        <p class="wish-quote" id="quote"></p>
+        <div class="wish-sign" id="sign">Глава 01</div>
+      </div>
+      <div class="wish-nav">
+        <button id="prevBtn" type="button">← Назад</button>
+        <button id="nextBtn" type="button">Дальше →</button>
+      </div>
+    </section>
+
+    <div class="footer">Pocket Vibe • 2027</div>
+  </main>
+
+  <script>
+    // Положи свой трек в корень репозитория рядом с index.html (например, music.mp3)
+    const SONG_PATH = "./music.mp3";
+
+    const audio = document.getElementById("audio");
+    const playerPanel = document.getElementById("playerPanel");
+    const playBtn = document.getElementById("playBtn");
+    const loopBtn = document.getElementById("loopBtn");
+    const fileInput = document.getElementById("fileInput");
+    const seek = document.getElementById("seek");
+    const currentEl = document.getElementById("current");
+    const durationEl = document.getElementById("duration");
+    const statusEl = document.getElementById("status");
+    const trackName = document.getElementById("trackName");
+    const trackMeta = document.getElementById("trackMeta");
+
+    audio.src = SONG_PATH;
+
+    function formatTime(s) {
+      if (!Number.isFinite(s)) return "0:00";
+      const min = Math.floor(s / 60);
+      const sec = Math.floor(s % 60);
+      return `${min}:${String(sec).padStart(2, "0")}`;
+    }
+
+    function syncPlayState() {
+      const playing = !audio.paused;
+      playerPanel.classList.toggle("is-playing", playing);
+      playBtn.textContent = playing ? "Пауза" : "Включить трек";
+    }
+
+    playBtn.addEventListener("click", async () => {
+      statusEl.textContent = "";
+      if (audio.paused) {
+        try {
+          await audio.play();
+          syncPlayState();
+        } catch {
+          statusEl.textContent = "Файл ./music.mp3 не найден в репозитории. Загрузи его в корень или выбери кнопкой «Файл MP3».";
+          syncPlayState();
+        }
+      } else {
+        audio.pause();
+        syncPlayState();
+      }
+    });
+
+    loopBtn.addEventListener("click", () => {
+      audio.loop = !audio.loop;
+      loopBtn.textContent = audio.loop ? "Повтор: вкл" : "Повтор: выкл";
+    });
+
+    fileInput.addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      audio.src = URL.createObjectURL(file);
+      trackName.textContent = file.name.replace(/\.[^/.]+$/, "");
+      trackMeta.textContent = "Локальный файл в браузере";
+      statusEl.textContent = "";
+      audio.play().then(syncPlayState).catch(() => {});
+    });
+
+    audio.addEventListener("loadedmetadata", () => {
+      durationEl.textContent = formatTime(audio.duration);
+      seek.max = audio.duration || 100;
+    });
+
+    audio.addEventListener("timeupdate", () => {
+      currentEl.textContent = formatTime(audio.currentTime);
+      seek.value = audio.currentTime;
+    });
+
+    seek.addEventListener("input", () => {
+      audio.currentTime = Number(seek.value);
+    });
+
+    audio.addEventListener("pause", syncPlayState);
+    audio.addEventListener("play", syncPlayState);
+
+    // Пожелания
+    const wishes = [
+      { text: "Пусть 2027 год принесёт ясность, уверенность и моменты, к которым хочется возвращаться без сожалений.", sign: "Глава 01 • Курс" },
+      { text: "Желаю, чтобы дела шли в гору, здоровье не подводило, а рядом оставались только те, кто держит слово.", sign: "Глава 02 • Опора" },
+      { text: "Меньше лишнего шума, больше настоящих побед, тёплых вечеров и свободного времени для своих идей.", sign: "Глава 03 • Тишина" },
+      { text: "С Новым годом. Пусть всё задуманное соберётся в один сильный и красивый результат.", sign: "Глава 04 • Финал" }
+    ];
+
+    let idx = 0;
+    const quoteEl = document.getElementById("quote");
+    const signEl = document.getElementById("sign");
+    const counterEl = document.getElementById("counter");
+
+    function renderWish() {
+      quoteEl.textContent = wishes[idx].text;
+      signEl.textContent = wishes[idx].sign;
+      counterEl.textContent = `${idx + 1} / ${wishes.length}`;
+    }
+    renderWish();
+
+    document.getElementById("prevBtn").addEventListener("click", () => {
+      idx = (idx - 1 + wishes.length) % wishes.length;
+      renderWish();
+    });
+
+    document.getElementById("nextBtn").addEventListener("click", () => {
+      idx = (idx + 1) % wishes.length;
+      renderWish();
+    });
+
+    // Таймер до 2027
+    const target = new Date("2027-01-01T00:00:00").getTime();
+    function tick() {
+      const diff = Math.max(0, target - Date.now());
+      document.getElementById("days").textContent = Math.floor(diff / 86400000);
+      document.getElementById("hours").textContent = String(Math.floor((diff / 3600000) % 24)).padStart(2, "0");
+      document.getElementById("minutes").textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, "0");
+      document.getElementById("seconds").textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, "0");
+    }
+    tick();
+    setInterval(tick, 1000);
+
+    // Снег
+    const canvas = document.getElementById("snow");
+    const ctx = canvas.getContext("2d");
+    let w, h, flakes;
+
+    function initSnow() {
+      w = canvas.width = window.innerWidth;
+      h = canvas.height = window.innerHeight;
+      flakes = Array.from({ length: 75 }, () => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: Math.random() * 2.2 + 0.7,
+        v: Math.random() * 0.85 + 0.3,
+        drift: Math.random() * 0.5 - 0.25,
+        a: Math.random() * 0.55 + 0.18
+      }));
+    }
+
+    function drawSnow() {
+      ctx.clearRect(0, 0, w, h);
+      for (const f of flakes) {
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255,255,255,${f.a})`;
+        ctx.fill();
+        f.y += f.v;
+        f.x += f.drift;
+        if (f.y > h) { f.y = -6; f.x = Math.random() * w; }
+        if (f.x > w) f.x = 0;
+        if (f.x < 0) f.x = w;
+      }
+      requestAnimationFrame(drawSnow);
+    }
+
+    window.addEventListener("resize", initSnow);
+    initSnow();
+    drawSnow();
+  </script>
+</body>
+</html>
