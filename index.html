@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>С Новым 2027 Годом | Pocket Vibe</title>
+  <style>
+    :root {
+      --bg-dark: #07070d;
+      --screen-bg: #101223;
+      --accent-1: #9b5cff;
+      --accent-2: #ff4fa3;
+      --gold: #ffd479;
+      --text-main: #f4f6ff;
+      --text-dim: #9aa3c7;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      min-height: 100svh;
+      background:
+        radial-gradient(circle at 50% 0%, #1d1638 0%, #07070d 55%, #030306 100%);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      overflow-x: hidden;
+      perspective: 1200px;
+    }
+
+    /* Фоновый снег */
+    #snow {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* 3D-корпус телевизора */
+    .tv-frame {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 440px;
+      padding: 16px 16px 22px;
+      border-radius: 34px;
+      background: linear-gradient(145deg, #242433, #0f1018);
+      box-shadow:
+        0 30px 70px rgba(0, 0, 0, 0.8),
+        0 0 0 1px rgba(255, 255, 255, 0.08),
+        inset 0 2px 4px rgba(255, 255, 255, 0.14),
+        inset 0 -8px 18px rgba(0, 0, 0, 0.7);
+      transform-style: preserve-3d;
+      transition: transform 0.15s ease-out;
+    }
+
+    /* Верхняя панель ТВ */
+    .tv-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 10px 12px;
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+    }
+
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      font-weight: 600;
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #ff3b5c;
+      box-shadow: 0 0 10px #ff3b5c;
+      animation: blink 1.4s infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.35; }
+    }
+
+    /* Выпуклый экран (кинескоп) */
+    .tv-screen {
+      position: relative;
+      border-radius: 26px;
+      padding: 28px 20px 24px;
+      background:
+        radial-gradient(circle at 50% 15%, rgba(155, 92, 255, 0.22), transparent 55%),
+        radial-gradient(circle at 80% 90%, rgba(255, 79, 163, 0.16), transparent 50%),
+        linear-gradient(180deg, #161a33 0%, #0d1020 100%);
+      border: 2px solid #090a12;
+      box-shadow:
+        inset 0 0 40px rgba(0, 0, 0, 0.85),
+        inset 0 0 80px rgba(155, 92, 255, 0.12),
+        0 0 28px rgba(155, 92, 255, 0.18);
+      overflow: hidden;
+      text-align: center;
+      transform: translateZ(18px);
+    }
+
+    /* Полоски как на старом ТВ */
+    .tv-screen::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        to bottom,
+        rgba(255, 255, 255, 0.03) 0px,
+        rgba(255, 255, 255, 0.03) 1px,
+        transparent 1px,
+        transparent 3px
+      );
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    /* Стеклянный блик */
+    .tv-screen::after {
+      content: "";
+      position: absolute;
+      top: -40%;
+      left: -30%;
+      width: 120%;
+      height: 85%;
+      background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.12) 0%,
+        rgba(255, 255, 255, 0.02) 35%,
+        transparent 60%
+      );
+      transform: rotate(-8deg);
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    .screen-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .year-tag {
+      display: inline-block;
+      font-size: 11px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 10px;
+      text-shadow: 0 0 12px rgba(255, 212, 121, 0.45);
+    }
+
+    h1 {
+      font-size: 26px;
+      line-height: 1.2;
+      margin-bottom: 14px;
+      background: linear-gradient(90deg, #ffffff, #d7b8ff, #ffd479);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 8px 24px rgba(155, 92, 255, 0.25);
+    }
+
+    .wish {
+      font-size: 15px;
+      line-height: 1.65;
+      color: #e4e8ff;
+      margin-bottom: 22px;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+    }
+
+    .countdown-title {
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      margin-bottom: 12px;
+    }
+
+    /* 3D-таймер */
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 9px;
+      margin-bottom: 24px;
+    }
+
+    .time-box {
+      padding: 12px 4px;
+      border-radius: 16px;
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.02));
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow:
+        0 10px 20px rgba(0, 0, 0, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(8px);
+      transform: translateZ(10px);
+    }
+
+    .time-num {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--gold);
+      text-shadow: 0 0 14px rgba(255, 212, 121, 0.5);
+      line-height: 1.1;
+    }
+
+    .time-label {
+      margin-top: 4px;
+      font-size: 9px;
+      letter-spacing: 0.14em;
+      color: var(--text-dim);
+      text-transform: uppercase;
+    }
+
+    /* Кнопка музыки */
+    .music-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      max-width: 260px;
+      padding: 14px 20px;
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      color: #fff;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      background: linear-gradient(135deg, #6e7bff 0%, #a55bff 55%, #ff4fa3 100%);
+      box-shadow:
+        0 12px 28px rgba(139, 92, 255, 0.45),
+        inset 0 2px 2px rgba(255, 255, 255, 0.35),
+        0 4px 0 #4d2c9e;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    .music-btn:active {
+      transform: translateY(3px);
+      box-shadow:
+        0 6px 16px rgba(139, 92, 255, 0.35),
+        0 1px 0 #4d2c9e;
+    }
+
+    /* Эквалайзер */
+    .eq {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 3px;
+      height: 14px;
+    }
+
+    .eq span {
+      width: 3px;
+      height: 4px;
+      border-radius: 2px;
+      background: #fff;
+      transition: height 0.2s;
+    }
+
+    .playing .eq span:nth-child(1) { animation: eq 0.6s infinite alternate; }
+    .playing .eq span:nth-child(2) { animation: eq 0.45s infinite alternate 0.15s; }
+    .playing .eq span:nth-child(3) { animation: eq 0.7s infinite alternate 0.3s; }
+
+    @keyframes eq {
+      from { height: 4px; }
+      to { height: 14px; }
+    }
+
+    /* 3D-подарок */
+    .gift-wrap {
+      margin: 22px auto 10px;
+      width: 78px;
+      height: 78px;
+      display: grid;
+      place-items: center;
+      font-size: 56px;
+      filter: drop-shadow(0 14px 18px rgba(0, 0, 0, 0.6));
+      animation: floatGift 3s ease-in-out infinite;
+    }
+
+    .playing .gift-wrap {
+      animation: bounceGift 0.55s ease-in-out infinite alternate;
+    }
+
+    @keyframes floatGift {
+      0%, 100% { transform: translateY(0) rotate(-3deg); }
+      50% { transform: translateY(-8px) rotate(3deg); }
+    }
+
+    @keyframes bounceGift {
+      from { transform: translateY(0) scale(1); }
+      to { transform: translateY(-10px) scale(1.08); }
+    }
+
+    /* Нижняя панель корпуса ТВ */
+    .tv-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 12px 0;
+    }
+
+    .brand {
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      color: var(--text-dim);
+      text-transform: uppercase;
+    }
+
+    .brand strong {
+      color: #c7a6ff;
+    }
+
+    .knobs {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .knob {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #323447, #151621);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 3px 6px rgba(0, 0, 0, 0.6);
+      position: relative;
+    }
+
+    .knob::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 50%;
+      width: 2px;
+      height: 6px;
+      background: var(--gold);
+      transform: translateX(-50%);
+      border-radius: 1px;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="snow"></canvas>
+
+  <main class="tv-frame" id="tvFrame">
+    <div class="tv-top">
+      <div class="live-badge">
+        <span class="live-dot"></span>
+        <span id="statusText">TV • CH 2027</span>
+      </div>
+      <span>HD 3D</span>
+    </div>
+
+    <section class="tv-screen">
+      <div class="screen-content">
+        <div class="year-tag">✨ Новогодний эфир ✨</div>
+        <h1>С Новым 2027 Годом!</h1>
+        <p class="wish">
+          Пусть мечты становятся реальностью, рядом будут любимые люди,
+          а каждый новый день приносит что-то прекрасное!<br><br>
+          Желаю здоровья, любви, удачи и настоящего новогоднего чуда! ❤️
+        </p>
+
+        <div class="countdown-title">До Нового 2027 года осталось</div>
+        <div class="countdown">
+          <div class="time-box">
+            <div class="time-num" id="days">0</div>
+            <div class="time-label">Дней</div>
+          </div>
+          <div class="time-box">
+            <div class="time-num" id="hours">00</div>
+            <div class="time-label">Часов</div>
+          </div>
+          <div class="time-box">
+            <div class="time-num" id="minutes">00</div>
+            <div class="time-label">Минут</div>
+          </div>
+          <div class="time-box">
+            <div class="time-num" id="seconds">00</div>
+            <div class="time-label">Секунд</div>
+          </div>
+        </div>
+
+        <button class="music-btn" id="musicBtn" type="button">
+          <span class="eq"><span></span><span></span><span></span></span>
+          <span id="btnLabel">Включить музыку</span>
+        </button>
+
+        <div class="gift-wrap">🎁</div>
+      </div>
+    </section>
+
+    <div class="tv-bottom">
+      <div class="brand">MADE WITH LOVE 💜 • <strong>POCKET VIBE 2026</strong></div>
+      <div class="knobs">
+        <div class="knob"></div>
+        <div class="knob"></div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // 1. Таймер до 1 января 2027 года
+    const targetDate = new Date("2027-01-01T00:00:00").getTime();
+
+    function updateCountdown() {
+      const now = Date.now();
+      const diff = targetDate - now;
+
+      if (diff <= 0) {
+        document.getElementById("days").textContent = "0";
+        document.getElementById("hours").textContent = "00";
+        document.getElementById("minutes").textContent = "00";
+        document.getElementById("seconds").textContent = "00";
+        document.getElementById("statusText").textContent = "HAPPY 2027!";
+        return;
+      }
+
+      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const m = Math.floor((diff / (1000 * 60)) % 60);
+      const s = Math.floor((diff / 1000) % 60);
+
+      document.getElementById("days").textContent = d;
+      document.getElementById("hours").textContent = String(h).padStart(2, "0");
+      document.getElementById("minutes").textContent = String(m).padStart(2, "0");
+      document.getElementById("seconds").textContent = String(s).padStart(2, "0");
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // 2. Встроенная новогодняя мелодия (работает без внешних MP3)
+    const musicBtn = document.getElementById("musicBtn");
+    const btnLabel = document.getElementById("btnLabel");
+    const statusText = document.getElementById("statusText");
+    const tvFrame = document.getElementById("tvFrame");
+
+    let audioCtx = null;
+    let isPlaying = false;
+    let melodyTimer = null;
+    let noteIndex = 0;
+
+    // Jingle Bells (частота в Гц, длительность в мс)
+    const melody = [
+      [329.63, 250], [329.63, 250], [329.63, 500],
+      [329.63, 250], [329.63, 250], [329.63, 500],
+      [329.63, 250], [392.00, 250], [261.63, 350], [293.66, 150], [329.63, 750],
+      [349.23, 250], [349.23, 250], [349.23, 350], [349.23, 150],
+      [349.23, 250], [329.63, 250], [329.63, 250], [329.63, 125], [329.63, 125],
+      [329.63, 250], [293.66, 250], [293.66, 250], [329.63, 250], [293.66, 500], [392.00, 500]
+    ];
+
+    function playNote(freq, dur) {
+      if (!audioCtx || !isPlaying) return;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+
+      osc.type = "triangle";
+      osc.frequency.value = freq;
+
+      gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.14, audioCtx.currentTime + 0.03);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur / 1000);
+
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + dur / 1000 + 0.02);
+    }
+
+    function stepMelody() {
+      if (!isPlaying) return;
+      const [freq, dur] = melody[noteIndex];
+      playNote(freq, dur);
+      noteIndex = (noteIndex + 1) % melody.length;
+      melodyTimer = setTimeout(stepMelody, dur + 45);
+    }
+
+    musicBtn.addEventListener("click", () => {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === "suspended") {
+        audioCtx.resume();
+      }
+
+      isPlaying = !isPlaying;
+      tvFrame.classList.toggle("playing", isPlaying);
+
+      if (isPlaying) {
+        btnLabel.textContent = "Пауза";
+        statusText.textContent = "ON AIR • MUSIC";
+        stepMelody();
+      } else {
+        btnLabel.textContent = "Включить музыку";
+        statusText.textContent = "TV • CH 2027";
+        clearTimeout(melodyTimer);
+      }
+    });
+
+    // 3. Лёгкий 3D-наклон телевизора
+    document.addEventListener("pointermove", (e) => {
+      const x = (e.clientX / window.innerWidth - 0.5) * 10;
+      const y = (e.clientY / window.innerHeight - 0.5) * -10;
+      tvFrame.style.transform = `rotateY(${x}deg) rotateX(${y}deg)`;
+    });
+
+    document.addEventListener("pointerleave", () => {
+      tvFrame.style.transform = "rotateY(0deg) rotateX(0deg)";
+    });
+
+    // 4. Мягкий снег на canvas
+    const canvas = document.getElementById("snow");
+    const ctx = canvas.getContext("2d");
+    let w, h, flakes;
+
+    function resize() {
+      w = canvas.width = window.innerWidth;
+      h = canvas.height = window.innerHeight;
+      flakes = Array.from({ length: 65 }, () => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: Math.random() * 2.4 + 0.8,
+        speed: Math.random() * 0.9 + 0.35,
+        drift: Math.random() * 0.6 - 0.3,
+        alpha: Math.random() * 0.55 + 0.2
+      }));
+    }
+
+    function drawSnow() {
+      ctx.clearRect(0, 0, w, h);
+      for (const f of flakes) {
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255, 255, 255, ${f.alpha})`;
+        ctx.fill();
+
+        f.y += f.speed;
+        f.x += f.drift;
+        if (f.y > h) { f.y = -6; f.x = Math.random() * w; }
+        if (f.x > w) f.x = 0;
+        if (f.x < 0) f.x = w;
+      }
+      requestAnimationFrame(drawSnow);
+    }
+
+    window.addEventListener("resize", resize);
+    resize();
+    drawSnow();
+  </script>
+</body>
+</html>
