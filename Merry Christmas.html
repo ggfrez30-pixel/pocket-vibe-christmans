@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Merry Christmas ❤️</title>
+<style>
+* { box-sizing:border-box }
+body {
+  margin:0;
+  min-height:100vh;
+  overflow-x:hidden;
+  color:white;
+  font-family:Arial,sans-serif;
+  text-align:center;
+  background:radial-gradient(circle at top,#263b68,#090d1c 70%);
+}
+.snow {
+  position:fixed;
+  top:-20px;
+  color:white;
+  pointer-events:none;
+  animation:fall linear infinite;
+  z-index:2;
+}
+@keyframes fall {
+  to { transform:translateY(110vh) rotate(360deg) }
+}
+main {
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:35px 20px;
+}
+h1 {
+  font-size:clamp(35px,10vw,65px);
+  color:#ffe7a0;
+  text-shadow:0 0 25px #ffbd55;
+  margin:15px 0;
+}
+.tree {
+  font-size:100px;
+  filter:drop-shadow(0 0 20px #45ffac);
+  animation:glow 2s infinite alternate;
+}
+@keyframes glow {
+  to { filter:drop-shadow(0 0 35px #ffe77a) }
+}
+p {
+  max-width:450px;
+  line-height:1.8;
+  color:#e4e9ff;
+  font-size:17px;
+}
+button {
+  background:linear-gradient(120deg,#a855f7,#387cff);
+  border:0;
+  color:white;
+  padding:15px 25px;
+  margin:10px;
+  border-radius:30px;
+  font-size:16px;
+  cursor:pointer;
+  box-shadow:0 0 20px #754cff66;
+}
+#gift {
+  font-size:65px;
+  cursor:pointer;
+  margin:15px;
+}
+#surprise {
+  display:none;
+  color:#ffe7a0;
+  font-size:20px;
+}
+footer { color:#929dc3; margin-top:35px }
+</style>
+</head>
+<body>
+
+<main>
+  <div style="font-size:35px">✨ ❄️ ✨</div>
+  <h1>MERRY<br>CHRISTMAS</h1>
+  <div class="tree">🎄</div>
+
+  <h2>С наступающим Новым годом! ❤️</h2>
+
+  <p>
+    Пусть этот год принесёт тебе
+    море счастья, настоящую любовь,
+    крепкое здоровье и исполнение
+    самых заветных желаний.
+
+    Пусть каждый день будет наполнен
+    улыбками, теплом и волшебством! ✨
+  </p>
+
+  <button onclick="musicToggle()" id="music">
+    🎵 Включить музыку
+  </button>
+
+  <div id="gift" onclick="openGift()">🎁</div>
+
+  <div id="surprise">
+    ❤️ Ты заслуживаешь всего самого прекрасного!
+    <br>С Новым годом!
+  </div>
+
+  <footer>
+    Made with ❤️ by POCKET VIBE
+    <br>2027 ✨
+  </footer>
+</main>
+
+<audio id="song" loop>
+  <source src="christmas.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function musicToggle() {
+  const song = document.getElementById("song");
+  const button = document.getElementById("music");
+
+  if(song.paused) {
+    song.play().then(() => {
+      button.textContent = "⏸️ Выключить музыку";
+    }).catch(() => {
+      alert("Добавь файл christmas.mp3 рядом с открыткой.");
+    });
+  } else {
+    song.pause();
+    button.textContent = "🎵 Включить музыку";
+  }
+}
+
+function openGift() {
+  document.getElementById("surprise").style.display = "block";
+  document.getElementById("gift").textContent = "🎉";
+}
+
+for(let i=0;i<45;i++) {
+  const snow = document.createElement("div");
+  snow.className = "snow";
+  snow.textContent = "❄️";
+  snow.style.left = Math.random()*100+"vw";
+  snow.style.animationDuration = (4+Math.random()*7)+"s";
+  snow.style.animationDelay = Math.random()*8+"s";
+  snow.style.fontSize = (10+Math.random()*15)+"px";
+  document.body.appendChild(snow);
+}
+</script>
+
+</body>
+</html>
